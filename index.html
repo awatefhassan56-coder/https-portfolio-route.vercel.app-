@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="ar" class="dark" id="themeMood">
   <head>
+     <script>
+    var savedFont = localStorage.getItem("siteFont");
+    if (savedFont) {
+      document.documentElement.classList.add(savedFont);
+    }
+  </script>
     <!-- Essential Meta Tags (must be first) -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -99,7 +105,7 @@
 
   </head>
   <body
-    class="font-tajawal bg-gradient-to-br from-slate-100 via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-white transition-colors duration-300"
+    class=" bg-gradient-to-br from-slate-100 via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-white transition-colors duration-300"
   >
     <!-- Skip to Content Link for Accessibility -->
     <a
@@ -1057,7 +1063,7 @@
           </div>
 
           <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 "
             id="portfolio-grid"
           >
             <div
@@ -2560,7 +2566,7 @@
               </div>
 
               <div
-                class="bg-linear-to-r from-primary via-secondary to-accent p-1 rounded-2xl"
+                class="bg-linear-to-r from-primary via-secondary to-accent p-1 rounded-2xl border-img"
               >
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border-img">
                   <h3

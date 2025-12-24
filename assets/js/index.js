@@ -1,6 +1,6 @@
 // ^ Write your JavaScript code here
 window.addEventListener("DOMContentLoaded", function () {
-
+  var savedColor = localStorage.getItem("selectedColor"); // العنصر المختار
   var savedGradient = localStorage.getItem("maincolor");
   var savedSolid = localStorage.getItem("maincolorStatic");
 
@@ -9,7 +9,14 @@ window.addEventListener("DOMContentLoaded", function () {
     document.documentElement.style.setProperty("--maincolorStatic", savedSolid);
   }
 
+  if (savedColor) {
+    colorCir.forEach(b => b.classList.remove("active"));
+    var selected = document.querySelector("." + savedColor);
+    if (selected) selected.classList.add("active");
+  }
 });
+
+
 // dark mood code
 var moodCircle=document.querySelector("#moodCircle");
 var themeMood=document.querySelector("#themeMood");
@@ -63,44 +70,57 @@ closeSettings.addEventListener("click",function(){
      settingsSidebar.classList.add("translate-x-full");
 })
 
-// change to font-alexandria
-var fontAlexandria=document.querySelector("#font-alexandria");
+var fontAlexandria = document.querySelector("#font-alexandria");
+var fontTajawal = document.querySelector("#font-tajawal");
+var fontCairo = document.querySelector("#font-cairo");
 
-fontAlexandria.addEventListener("click",function(){
-   document.body.classList.remove("font-tajawal");
-   document.body.classList.remove("font-cairo");
-     document.body.classList.add("font-alexandria");
-     fontAlexandria.classList.add("active");
-     fontCairo.classList.remove("active");
-      fontTajawal.classList.remove("active");
-})
+function applyFont(fontClass, activeBtn) {
+  document.body.classList.remove("font-alexandria", "font-tajawal", "font-cairo");
+  document.body.classList.add(fontClass);
 
-// change to font-tajawal
-var fontTajawal=document.querySelector("#font-tajawal");
+  fontAlexandria.classList.remove("active");
+  fontTajawal.classList.remove("active");
+  fontCairo.classList.remove("active");
+  activeBtn.classList.add("active");
 
-fontTajawal.addEventListener("click",function(){
-   document.body.classList.remove("font-alexandria");
-      document.body.classList.remove("font-cairo");
-     document.body.classList.add("font-tajawal");
-    fontTajawal.classList.add("active");
-    fontCairo.classList.remove("active");
-      fontAlexandria.classList.remove("active");
-})
+  localStorage.setItem("siteFont", fontClass);
+}
 
-// change to font-cairo
-var fontCairo=document.querySelector("#font-cairo");
+// Alexandria
+fontAlexandria.addEventListener("click", function () {
+  applyFont("font-alexandria", fontAlexandria);
+});
 
-fontCairo.addEventListener("click",function(){
-   document.body.classList.remove("font-alexandria");
-      document.body.classList.remove("font-tajawal");
-     document.body.classList.add("font-cairo");
-     fontCairo.classList.add("active");
-      fontTajawal.classList.remove("active");
-      fontAlexandria.classList.remove("active");
+// Tajawal
+fontTajawal.addEventListener("click", function () {
+  applyFont("font-tajawal", fontTajawal);
+});
 
+// Cairo
+fontCairo.addEventListener("click", function () {
+  applyFont("font-cairo", fontCairo);
+});
+// reset setting
+var resetSettings = document.getElementById("reset-settings");
 
+resetSettings.addEventListener("click", function () {
 
-})
+  // Reset Font
+  applyFont("font-tajawal", fontTajawal);
+  localStorage.setItem("siteFont", "font-tajawal");
+
+  // Reset Colors
+  var gradient = "linear-gradient(135deg, #6366f1, #8b5cf6)";
+  var solid = "#7a61f4";
+
+  document.documentElement.style.setProperty("--maincolor", gradient);
+  document.documentElement.style.setProperty("--maincolorStatic", solid);
+
+  localStorage.setItem("maincolor", gradient);
+  localStorage.setItem("maincolorStatic", solid);
+
+});
+
 
 // choose color
 
@@ -113,15 +133,19 @@ fontCairo.addEventListener("click",function(){
 <div class="color5 colorCir col-3 "></div>
 <div class="color6 colorCir col-3 "></div>
  </div>`
+ var colorCir=Array.from(document.querySelectorAll(".colorCir"))
 // color 1 (Purple)
 var color1 = document.querySelector(".color1");
 color1.addEventListener("click", function () {
+  colorCir.forEach(b => b.classList.remove("active"));
+color1.classList.add("active");
 
   var gradient = "linear-gradient(135deg, #6366f1, #8b5cf6)";
   var solid = "#7a61f4";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color1");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -131,12 +155,14 @@ color1.addEventListener("click", function () {
 // color 2 (Pink / Orange)
 var color2 = document.querySelector(".color2");
 color2.addEventListener("click", function () {
-
+colorCir.forEach(b => b.classList.remove("active"));
+color2.classList.add("active");
   var gradient = "linear-gradient(135deg, #ec4899, #f97316)";
   var solid = "#f05f58";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color2");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -146,12 +172,14 @@ color2.addEventListener("click", function () {
 // color 3 (Green)
 var color3 = document.querySelector(".color3");
 color3.addEventListener("click", function () {
-
+colorCir.forEach(b => b.classList.remove("active"));
+color3.classList.add("active");
   var gradient = "linear-gradient(135deg, #10b981, #059669)";
   var solid = "#0ea56f";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color3");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -161,12 +189,14 @@ color3.addEventListener("click", function () {
 // color 4 (Blue)
 var color4 = document.querySelector(".color4");
 color4.addEventListener("click", function () {
-
+colorCir.forEach(b => b.classList.remove("active"));
+color4.classList.add("active");
   var gradient = "linear-gradient(135deg, #3b82f6, #06b6d4)";
   var solid = "#2563eb";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color4");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -176,12 +206,14 @@ color4.addEventListener("click", function () {
 // color 5 (Red)
 var color5 = document.querySelector(".color5");
 color5.addEventListener("click", function () {
-
+colorCir.forEach(b => b.classList.remove("active"));
+color5.classList.add("active");
   var gradient = "linear-gradient(135deg, #ef4444, #f43f5e)";
   var solid = "#ef4444";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color5");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -191,12 +223,14 @@ color5.addEventListener("click", function () {
 // color 6 
 var color6 = document.querySelector(".color6");
 color6.addEventListener("click", function () {
-
+colorCir.forEach(b => b.classList.remove("active"));
+color6.classList.add("active");
   var gradient = "linear-gradient(135deg, #dc2626, #ef4444)";
   var solid = "#dc2626";
 
   document.documentElement.style.setProperty("--maincolor", gradient);
   document.documentElement.style.setProperty("--maincolorStatic", solid);
+  localStorage.setItem("selectedColor", "color6");
 
   localStorage.setItem("maincolor", gradient);
   localStorage.setItem("maincolorStatic", solid);
@@ -324,10 +358,17 @@ prevTestimonial.addEventListener("click", function() {
 
 showTestimonials();
 
-var carouselIndicator=Array.from(document.querySelectorAll(".carousel-indicator"));
+var carouselIndicator = Array.from(document.querySelectorAll(".carousel-indicator"));
+
 for (var i = 0; i < carouselIndicator.length; i++) {
   (function(index) {
     carouselIndicator[index].addEventListener("click", function() {
+      for (var j = 0; j < carouselIndicator.length; j++) {
+        carouselIndicator[j].classList.remove("active");
+      }
+
+      carouselIndicator[index].classList.add("active");
+
       startIndex = index;
       showTestimonials();
     });
