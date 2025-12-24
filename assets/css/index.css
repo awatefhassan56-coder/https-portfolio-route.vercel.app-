@@ -1,0 +1,85 @@
+:root {
+  --maincolor: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --maincolorStatic:#7a61f4;
+
+}
+a:hover{
+    color: var(--maincolorStatic);
+}
+
+  .text-gradient {
+    background: var(--maincolor);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+  .background-gradient {
+  background: var(--maincolor);
+}
+
+.border-img{
+    border-color:var(--maincolorStatic) ;
+}
+.border-img-hov:hover{
+    border-color:var(--maincolorStatic) ;
+}
+
+.background-gradient-hov:hover{
+  background: var(--maincolor);
+}
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a.active {
+  color:var(--maincolorStatic) ; 
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--maincolor);
+  border-radius: 2px;
+}
+
+
+
+
+
+.colorCir{
+    width: 36px;
+    height: 36px;
+    border:2px solid #e2e8f0;
+    border-radius:50%;
+
+}
+.color1{
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+.color2{
+background: linear-gradient(135deg, #ec4899, #f97316);}
+.color3{
+background: linear-gradient(135deg, #10b981, #059669);}
+.color4{
+background: linear-gradient(135deg, #3b82f6, #06b6d4);}
+.color5{
+    background: linear-gradient(135deg, #ef4444, #f43f5e);
+}
+.color6{
+background: linear-gradient(135deg, #ef4444, #f43f5e);}
+.colorPerant {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-flow: row wrap;          
+    justify-content: flex-start; 
+    align-items: flex-start;      
+    gap: 12px;                    
+}
+
